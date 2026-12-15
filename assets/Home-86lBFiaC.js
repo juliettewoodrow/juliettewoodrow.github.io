@@ -1,0 +1,1 @@
+import{j as s,H as a,N as o,S as r}from"./index-rsSzWTiJ.js";const m=({setIsDungeon:e})=>s.jsx("div",{className:"home",children:s.jsxs("div",{className:"nb-layout",children:[s.jsxs("div",{className:"subhome",children:[s.jsx(a,{setIsDungeon:e}),s.jsx(o,{})]}),s.jsx(r,{})]})});export{m as Home};
