@@ -26,7 +26,6 @@ export const Header = ({ setIsDungeon, showBio = true }) => {
                     <a href="https://stanford.edu/~cpiech/bio/index.html">Chris Piech</a>
                 </p>
                 <p className="nb-primary-links">
-                    <a href="/juliette_woodrow_cv.pdf">CV</a>
                     <a href="https://scholar.google.com/citations?user=NsCBeoEAAAAJ&hl=en">Google Scholar</a>
                     <span className="nb-email">
                         <Email className="nb-mono" />

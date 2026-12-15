@@ -3,7 +3,7 @@
 /* Local-only "probability" design experiment (see App.jsx). */
 
 .pb-page {
-  background: #fdfdfb;
+  background: #ffffff;
   --pb-blue: #2b4acb;
   --pb-pink: #c2185b;
 }
@@ -414,7 +414,91 @@
   color: #ccc;
 }
 
+/* Layouts F and G: no equation, no plot */
+.pb-hero-plain {
+  margin-top: 1.5rem;
+}
+
+.pb-hero-plain .pb-lead {
+  margin-top: 0;
+  font-size: 1.05rem;
+}
+
+.pb-first {
+  margin-top: 2.5rem;
+  padding-top: 2.25rem;
+  border-top: 1px solid #1c1c1c;
+}
+
+.pb-columns .pb-course-grid {
+  grid-template-columns: 1fr;
+}
+
+/* Layout E */
+.pb-e-layout {
+  display: flex;
+  justify-content: center;
+  gap: 3rem;
+  width: 100%;
+  max-width: 1160px;
+}
+
+.pb-e-layout .pb-wrap {
+  flex: 0 1 1000px;
+  min-width: 0;
+}
+
+.pb-e-layout .nb-side {
+  margin-top: 14rem;
+}
+
+.pb-e-layout .nb-side-link {
+  font-family: 'IBM Plex Mono', ui-monospace, monospace;
+}
+
+.pb-e-layout .nb-side-active {
+  color: var(--pb-pink);
+  border-left-color: var(--pb-pink);
+}
+
+.pb-e .nb-header-info {
+  padding-top: 1.25rem;
+}
+
+.pb-e-hero {
+  margin-top: 1.25rem;
+  align-items: flex-start;
+  gap: 2.5rem;
+  scroll-margin-top: 2rem;
+}
+
+.pb-e-hero .pb-lead {
+  margin-top: 0;
+  font-size: 1.05rem;
+}
+
+.pb-e-hero .pb-lead-secondary {
+  margin-top: 0.85rem;
+}
+
+.pb-e-recent {
+  flex: 1 1 280px;
+  max-width: 340px;
+  padding: 1.4rem 1.6rem;
+}
+
+.pb-e-section {
+  margin-top: 3.25rem;
+  padding-top: 2.25rem;
+  border-top: 1px solid #1c1c1c;
+  scroll-margin-top: 2rem;
+}
+
 @media (max-width: 760px) {
+  .pb-e-recent {
+    max-width: none;
+  }
+
   .pb-news-a,
   .pb-news-d {
     grid-template-columns: 1fr;

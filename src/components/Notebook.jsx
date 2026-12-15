@@ -43,7 +43,7 @@ export const news = [
         when: "Fall 2026",
         text: (
             <>
-                Co-teaching <a href="https://codeinplace.stanford.edu/cipx/intro">Code in Place X</a> with{" "}
+                Co-taught <a href="https://codeinplace.stanford.edu/cipx/intro">Code in Place X</a> with{" "}
                 <a href="https://sierrawang.github.io/">Sierra Wang</a>, a new global course on learning to program alongside AI.
             </>
         ),
@@ -88,12 +88,6 @@ export const papers = [
         meta: "J. Woodrow, C. Piech. COLM 2026",
     },
     {
-        title: "Surprising Effectiveness of Students Teaching Classmates: Lessons from 1,300+ Peer-Teaching Sessions",
-        url: null,
-        result: "1,358 sessions taught by 355 peer teachers across 118 countries.",
-        meta: "J. Woodrow, C. Piech. Under review",
-    },
-    {
         title: "Improving Generative AI Student Feedback: Direct Preference Optimization with Teachers in the Loop",
         url: "/pdfs/DPOFeedback.pdf",
         result: "Fine-tunes on teachers' grading choices; experts preferred it over GPT-4o.",
@@ -124,12 +118,8 @@ export const courses = [
         when: "Fall 2026 · co-instructor",
         name: "Code in Place X",
         subtitle: "Stanford University",
-        url: "https://codeinplace.stanford.edu/cipx/intro",
-        desc: (
-            <>
-                With <a href="https://sierrawang.github.io/">Sierra Wang</a>. A free global course on learning and teaching programming in the age of AI.
-            </>
-        ),
+        url: "https://codeinplace.stanford.edu/cipx/story",
+        desc: "A free, global, online course that was designed around how to teach and learn programming in the age of modern AI.",
     },
     {
         when: "Winter 2026 · instructor of record",
@@ -254,13 +244,13 @@ export const Notebook = ({ intro = null, reviewFirst = false }) => (
         <AwardsCell />
         <footer className="nb-footer">
             <Email className="nb-mono" />
-            <span> · <a href="/juliette_woodrow_cv.pdf">CV</a></span>
-            <span> · Last updated November 2026</span>
+            <span> · Last updated December 2026</span>
         </footer>
     </div>
 )
 
-export const SideNav = () => {
+export const SideNav = ({ items = sections }) => {
+    const sections = items
     const [active, setActive] = useState(sections[0].id)
 
     useEffect(() => {

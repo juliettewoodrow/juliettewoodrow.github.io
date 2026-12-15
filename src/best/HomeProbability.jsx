@@ -2,18 +2,23 @@ import "../probability.css"
 import { Header } from "../components/Header"
 import { Email } from "../components/Email"
 import { useState } from "react"
-import { news, papers, courses, awards } from "../components/Notebook"
+import { news, papers, courses, awards, SideNav } from "../components/Notebook"
 
 const LAYOUTS = [
     { id: "a", label: "A · Currently + news column" },
     { id: "b", label: "B · Observations log" },
     { id: "c", label: "C · Now line + news in sidebar" },
     { id: "d", label: "D · Now / Recently cards" },
+    { id: "e", label: "E · Recently beside intro, TOC on the right" },
+    { id: "f", label: "F · Like C, no equation, no plot, no now line" },
+    { id: "g", label: "G · Like F, papers and teaching swapped" },
+    { id: "h", label: "H · Like G, news beside publications" },
+    { id: "i", label: "I · Like G, news as its own section first" },
 ]
 
 const initialLayout = () => {
     const v = new URLSearchParams(window.location.search).get("news")
-    return LAYOUTS.some((l) => l.id === v) ? v : "d"
+    return LAYOUTS.some((l) => l.id === v) ? v : "f"
 }
 
 // Under-review papers first on this version.
@@ -135,27 +140,167 @@ const BellCurves = () => (
     </svg>
 )
 
-const HomeProbability = ({ setIsDungeon }) => {
-    const [layout, setLayout] = useState(initialLayout)
+const PapersList = () => (
+    <>
+        <div className="pb-papers">
+            {orderedPapers.map((p) => {
+                const { authors, venue } = splitMeta(p.meta)
+                return (
+                    <div key={p.title}>
+                        <p className="pb-mono pb-venue">{venue}</p>
+                        {p.url ? (
+                            <a className="pb-paper-title" href={p.url}>{p.title}</a>
+                        ) : (
+                            <span className="pb-paper-title pb-paper-title-plain">{p.title}</span>
+                        )}
+                        <p className="pb-paper-result">{p.result}</p>
+                        <p className="pb-authors">{authors}</p>
+                    </div>
+                )
+            })}
+        </div>
+        <div className="pb-papers-footer">
+            <a className="pb-mono" href="https://scholar.google.com/citations?user=NsCBeoEAAAAJ&hl=en">... more on Google Scholar</a>
+            <span className="pb-equal">* denotes equal contribution</span>
+        </div>
+    </>
+)
+
+const CourseGrid = () => (
+    <div className="pb-course-grid">
+        {courses.map((c) => (
+            <div className="pb-course" key={c.name}>
+                <p className="pb-mono pb-course-when">{c.when}</p>
+                <p className="pb-course-name"><a href={c.url}>{c.name}</a></p>
+                {c.subtitle && <p className="pb-course-subtitle">{c.subtitle}</p>}
+                <p className="pb-course-desc">{c.desc}</p>
+            </div>
+        ))}
+    </div>
+)
+
+const AwardsList = () => (
+    <div className="pb-awards">
+        {awards.map((a) => (
+            <div key={a.name}>
+                {a.url ? <a href={a.url}>{a.name}</a> : a.name}
+                {a.year && <span className="pb-small">, {a.year}</span>}
+            </div>
+        ))}
+    </div>
+)
+
+const Lead = () => (
+    <p className="pb-lead">
+        I am a fifth-year PhD student developing AI systems for education, with the goal of improving teaching and learning at scale. My research focuses on AI-generated feedback, uncertainty-aware assessment, and interpretable models of student understanding, combining machine learning, human-centered evaluation, and classroom deployment. More broadly, I am interested in how advances in AI can support teaching without replacing the human relationships at the center of education.
+    </p>
+)
+
+const AsideNews = () => (
+    <section className="pb-aside-news" id="news">
+        <h2 className="pb-h2">Recent News</h2>
+        <NewsRows items={news} className="pb-news-stacked" />
+    </section>
+)
+
+const AwardsSection = () => (
+    <section id="awards">
+        <h2 className="pb-h2">Awards</h2>
+        <AwardsList />
+    </section>
+)
+
+const NAV = {
+    news: { id: "news", label: "news" },
+    research: { id: "research", label: "publications" },
+    teaching: { id: "teaching", label: "teaching" },
+    awards: { id: "awards", label: "awards" },
+}
+
+// Table-of-contents order per layout, matching each page's reading order.
+const NAV_ORDER = {
+    a: [NAV.news, NAV.teaching, NAV.research, NAV.awards],
+    b: [NAV.news, NAV.teaching, NAV.research, NAV.awards],
+    c: [NAV.news, NAV.teaching, NAV.research, NAV.awards],
+    d: [NAV.news, NAV.teaching, NAV.research, NAV.awards],
+    f: [NAV.teaching, NAV.research, NAV.news, NAV.awards],
+    g: [NAV.research, NAV.teaching, NAV.news, NAV.awards],
+    h: [NAV.research, NAV.news, NAV.teaching, NAV.awards],
+    i: [NAV.news, NAV.research, NAV.teaching, NAV.awards],
+}
+
+const E_SECTIONS = [
+    { id: "news", label: "news" },
+    { id: "research", label: "publications" },
+    { id: "teaching", label: "teaching" },
+    { id: "awards", label: "awards" },
+]
+
+// Layout E: no equation or plot. Intro paragraph with a single "recently" card
+// beside it, then publications, teaching, awards, with a sticky TOC on the right.
+const HomeE = ({ setIsDungeon }) => (
+    <div className="pb-e-layout">
+        <div className="pb-wrap pb-e">
+            <Header setIsDungeon={setIsDungeon} showBio={false} />
+
+            <section className="pb-hero pb-e-hero" id="news">
+                <div className="pb-hero-text">
+                    <Lead />
+                </div>
+                <div className="pb-recent-card pb-e-recent">
+                    <p className="pb-kicker pb-kicker-gray">recently</p>
+                    <NewsRows items={news} className="pb-news-stacked" />
+                </div>
+            </section>
+
+            <section className="pb-e-section" id="research">
+                <h2 className="pb-h2">Selected Publications</h2>
+                <PapersList />
+            </section>
+
+            <section className="pb-e-section" id="teaching">
+                <h2 className="pb-h2">Teaching</h2>
+                <CourseGrid />
+            </section>
+
+            <section className="pb-e-section" id="awards">
+                <h2 className="pb-h2">Awards</h2>
+                <AwardsList />
+            </section>
+
+            <footer className="pb-footer">
+                <Email className="pb-mono" />
+                <span> · Last updated December 2026</span>
+            </footer>
+        </div>
+        <SideNav items={E_SECTIONS} />
+    </div>
+)
+
+const HomeProbability = ({ setIsDungeon, locked = null }) => {
+    const [chosen, setLayout] = useState(initialLayout)
+    const layout = locked || chosen
+    const plain = layout === "f" || layout === "g" || layout === "h" || layout === "i"
+    const papersFirst = layout === "g" || layout === "i"
+    const navItems = NAV_ORDER[layout] || NAV_ORDER.a
 
     return (
     <div className="home pb-page">
-        <div className="pb-wrap">
+        {layout === "e" ? <HomeE setIsDungeon={setIsDungeon} /> : (
+        <div className="pb-e-layout">
+        <div className={plain ? "pb-wrap pb-e" : "pb-wrap"}>
             <Header setIsDungeon={setIsDungeon} showBio={false} />
 
-            <section className="pb-hero">
+            <section className={plain ? "pb-hero pb-hero-plain" : "pb-hero"}>
                 <div className="pb-hero-text">
-                    <p className="pb-equation">
-                        P( learning | AI ) <span className="pb-gt">&gt;</span> P( learning )<span className="pb-q">?</span>
-                    </p>
-                    <p className="pb-lead">
-                        I am a fifth-year PhD student developing AI systems for education, with the goal of improving teaching and learning at scale. My research focuses on AI-generated feedback, uncertainty-aware assessment, and interpretable models of student understanding, combining machine learning, human-centered evaluation, and classroom deployment.
-                    </p>
-                    <p className="pb-lead pb-lead-secondary">
-                        More broadly, I am interested in how advances in AI can support teaching without replacing the human relationships at the center of education.
-                    </p>
+                    {!plain && (
+                        <p className="pb-equation">
+                            P( learning | AI ) <span className="pb-gt">&gt;</span> P( learning )<span className="pb-q">?</span>
+                        </p>
+                    )}
+                    <Lead />
                 </div>
-                <BellCurves />
+                {!plain && <BellCurves />}
             </section>
 
             {layout === "a" && <NewsA />}
@@ -163,74 +308,78 @@ const HomeProbability = ({ setIsDungeon }) => {
             {layout === "c" && <NowLine />}
             {layout === "d" && <NewsD />}
 
-            <section className="pb-teaching-section" id="teaching">
-                <h2 className="pb-h2">Teaching</h2>
-                <div className="pb-course-grid">
-                    {courses.map((c) => (
-                        <div className="pb-course" key={c.name}>
-                            <p className="pb-mono pb-course-when">{c.when}</p>
-                            <p className="pb-course-name"><a href={c.url}>{c.name}</a></p>
-                            {c.subtitle && <p className="pb-course-subtitle">{c.subtitle}</p>}
-                            <p className="pb-course-desc">{c.desc}</p>
-                        </div>
-                    ))}
-                </div>
-            </section>
-
-            <div className="pb-columns">
-                <section id="research">
-                    <h2 className="pb-h2">Selected papers</h2>
-                    <div className="pb-papers">
-                        {orderedPapers.map((p) => {
-                            const { authors, venue } = splitMeta(p.meta)
-                            return (
-                                <div key={p.title}>
-                                    <p className="pb-mono pb-venue">{venue}</p>
-                                    {p.url ? (
-                                        <a className="pb-paper-title" href={p.url}>{p.title}</a>
-                                    ) : (
-                                        <span className="pb-paper-title pb-paper-title-plain">{p.title}</span>
-                                    )}
-                                    <p className="pb-paper-result">{p.result}</p>
-                                    <p className="pb-authors">{authors}</p>
-                                </div>
-                            )
-                        })}
+            {layout === "h" ? (
+                <>
+                    <div className="pb-columns">
+                        <section id="research">
+                            <h2 className="pb-h2">Selected Publications</h2>
+                            <PapersList />
+                        </section>
+                        <aside>
+                            <AsideNews />
+                            <AwardsSection />
+                        </aside>
                     </div>
-                    <div className="pb-papers-footer">
-                        <a className="pb-mono" href="https://scholar.google.com/citations?user=NsCBeoEAAAAJ&hl=en">... more on Google Scholar</a>
-                        <span className="pb-equal">* denotes equal contribution</span>
-                    </div>
-                </section>
-
-                <aside>
-                    {layout === "c" && (
-                        <section className="pb-aside-news">
-                            <h2 className="pb-h2">News</h2>
-                            <NewsRows items={news} className="pb-news-stacked" />
+                    <section className="pb-teaching-section pb-first" id="teaching">
+                        <h2 className="pb-h2">Teaching</h2>
+                        <CourseGrid />
+                    </section>
+                </>
+            ) : (
+                <>
+                    {layout === "i" && (
+                        <section className="pb-teaching-section pb-first" id="news">
+                            <h2 className="pb-h2">Recent News</h2>
+                            <NewsRows items={news} />
                         </section>
                     )}
-                    <section id="awards">
-                        <h2 className="pb-h2">Awards</h2>
-                        <div className="pb-awards">
-                            {awards.map((a) => (
-                                <div key={a.name}>
-                                    {a.url ? <a href={a.url}>{a.name}</a> : a.name}
-                                    {a.year && <span className="pb-small">, {a.year}</span>}
-                                </div>
-                            ))}
-                        </div>
-                    </section>
-                </aside>
-            </div>
+                    {papersFirst ? (
+                        <section className="pb-teaching-section pb-first" id="research">
+                            <h2 className="pb-h2">Selected Publications</h2>
+                            <PapersList />
+                        </section>
+                    ) : (
+                        <section className={plain ? "pb-teaching-section pb-first" : "pb-teaching-section"} id="teaching">
+                            <h2 className="pb-h2">Teaching</h2>
+                            <CourseGrid />
+                        </section>
+                    )}
+
+                    <div className="pb-columns">
+                        {papersFirst ? (
+                            <section id="teaching">
+                                <h2 className="pb-h2">Teaching</h2>
+                                <CourseGrid />
+                            </section>
+                        ) : (
+                            <section id="research">
+                                <h2 className="pb-h2">Selected Publications</h2>
+                                <PapersList />
+                            </section>
+                        )}
+                        <aside>
+                            {layout === "c" && (
+                                <section className="pb-aside-news">
+                                    <h2 className="pb-h2">News</h2>
+                                    <NewsRows items={news} className="pb-news-stacked" />
+                                </section>
+                            )}
+                            {plain && layout !== "i" && <AsideNews />}
+                            <AwardsSection />
+                        </aside>
+                    </div>
+                </>
+            )}
 
             <footer className="pb-footer">
                 <Email className="pb-mono" />
-                <span> · <a href="/juliette_woodrow_cv.pdf">CV</a></span>
-                <span> · Last updated November 2026</span>
+                <span> · Last updated December 2026</span>
             </footer>
         </div>
-        <LayoutSwitcher layout={layout} setLayout={setLayout} />
+        <SideNav items={navItems} />
+        </div>
+        )}
+        {!locked && <LayoutSwitcher layout={layout} setLayout={setLayout} />}
     </div>
     )
 }
