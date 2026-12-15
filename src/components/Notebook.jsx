@@ -32,6 +32,14 @@ const Cell = ({ id, n, code, children }) => {
 
 export const news = [
     {
+        when: "Jan 2027",
+        text: "PhD dissertation defense.",
+    },
+    {
+        when: "Fall 2026",
+        text: "Learner Insight Tracing paper accepted to the International Conference on Learning Analytics & Knowledge (LAK).",
+    },
+    {
         when: "Fall 2026",
         text: (
             <>
@@ -41,7 +49,7 @@ export const news = [
         ),
     },
     {
-        when: "2026",
+        when: "Fall 2026",
         text: (
             <>
                 <a href="https://arxiv.org/abs/2605.21776">PromptNCE</a> published at COLM 2026.
@@ -68,16 +76,16 @@ export const news = [
 
 export const papers = [
     {
+        title: "Learner Insight Tracing",
+        url: null,
+        result: "Natural language knowledge states that predict future work, closing 73% of the gap to full history at under 6% of its length.",
+        meta: "J. Woodrow, Z. Zhu, C. Piech. LAK 2027",
+    },
+    {
         title: "PromptNCE: Conditional Probabilities and PMI Using Only LLMs and Contrastive Estimation Prompts",
         url: "https://arxiv.org/abs/2605.21776",
         result: "Estimates pointwise mutual information using only a prompted LLM, with no trained critic.",
         meta: "J. Woodrow, C. Piech. COLM 2026",
-    },
-    {
-        title: "Learner Insight Tracing",
-        url: null,
-        result: "Natural language knowledge states that predict future work, closing 73% of the gap to full history at under 6% of its length.",
-        meta: "J. Woodrow, Z. Zhu, C. Piech. Under review",
     },
     {
         title: "Surprising Effectiveness of Students Teaching Classmates: Lessons from 1,300+ Peer-Teaching Sessions",
@@ -96,6 +104,12 @@ export const papers = [
         url: "/pdfs/SoftGrades.pdf",
         result: "Represents grades as calibrated distributions and beats polytomous IRT at predicting future scores.",
         meta: "J. Woodrow, C. Piech. LAK 2025",
+    },
+    {
+        title: "AI Teaches the Art of Elegant Coding: Timely, Fair, and Helpful Style Feedback in a Global Course",
+        url: "/pdfs/AITeachesElegantCoding.pdf",
+        result: "Real-time LLM style feedback for 8,000+ students; five times more engagement than delayed feedback in a randomized trial.",
+        meta: "J. Woodrow, A. Malik, C. Piech. SIGCSE 2024",
     },
     {
         title: "TeachNow: Enabling Teachers to Provide Spontaneous, Realtime 1:1 Help in Massive Online Courses",
