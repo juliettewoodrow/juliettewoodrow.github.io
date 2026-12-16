@@ -158,6 +158,88 @@
   font-size: 0.95rem;
 }
 
+.pb-paper {
+  position: relative;
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  gap: 1.5rem;
+  align-items: start;
+}
+
+.pb-paper-thumb {
+  position: relative;
+  width: 220px;
+  height: 140px;
+  border-radius: 4px;
+  background: #f3f3f3;
+  cursor: zoom-in;
+}
+
+.pb-paper-thumb > img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 4px;
+  object-fit: cover;
+}
+
+/* Full, uncropped figure grows out of the thumbnail on hover, centered on it */
+.pb-paper-full {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 520px;
+  max-width: calc(100vw - 2rem);
+  padding: 0.5rem;
+  background: #ffffff;
+  border-radius: 6px;
+  box-shadow: 0 6px 28px rgba(0, 0, 0, 0.18);
+  z-index: 20;
+  opacity: 0;
+  visibility: hidden;
+  transform: translate(-50%, -50%) scale(0.45);
+  transform-origin: center;
+  transition: opacity 0.14s ease, transform 0.16s ease, visibility 0s linear 0.16s;
+  pointer-events: none;
+}
+
+.pb-paper-full img {
+  display: block;
+  width: 100%;
+  max-height: 340px;
+  object-fit: contain;
+}
+
+@media (hover: hover) {
+  .pb-paper-thumb:hover .pb-paper-full {
+    opacity: 1;
+    visibility: visible;
+    transform: translate(-50%, -50%) scale(1);
+    transition: opacity 0.14s ease, transform 0.16s ease, visibility 0s;
+  }
+}
+
+.pb-paper-thumb-empty {
+  width: 100%;
+  height: 100%;
+  background: repeating-linear-gradient(135deg, #f3f3f3 0 8px, #fafafa 8px 16px);
+}
+
+.pb-paper-body {
+  min-width: 0;
+}
+
+@media (max-width: 640px) {
+  .pb-paper {
+    grid-template-columns: 1fr;
+    gap: 0.6rem;
+  }
+  .pb-paper-thumb {
+    width: 100%;
+    height: 170px;
+  }
+}
+
 .pb-papers-footer {
   display: flex;
   flex-wrap: wrap;

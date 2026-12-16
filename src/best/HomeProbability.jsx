@@ -146,7 +146,16 @@ const PapersList = () => (
             {orderedPapers.map((p) => {
                 const { authors, venue } = splitMeta(p.meta)
                 return (
-                    <div key={p.title}>
+                    <div key={p.title} className="pb-paper">
+                        <div className="pb-paper-thumb">
+                            {p.image ? <img src={p.image} alt="" loading="lazy" style={{ objectPosition: p.imagePosition || "50% 50%" }} /> : <div className="pb-paper-thumb-empty" />}
+                            {p.image && (
+                                <div className="pb-paper-full" aria-hidden="true">
+                                    <img src={p.image} alt="" loading="lazy" />
+                                </div>
+                            )}
+                        </div>
+                        <div className="pb-paper-body">
                         <p className="pb-mono pb-venue">{venue}</p>
                         {p.url ? (
                             <a className="pb-paper-title" href={p.url}>{p.title}</a>
@@ -155,6 +164,7 @@ const PapersList = () => (
                         )}
                         <p className="pb-paper-result">{p.result}</p>
                         <p className="pb-authors">{authors}</p>
+                        </div>
                     </div>
                 )
             })}
