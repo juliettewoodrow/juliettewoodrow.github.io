@@ -1,5 +1,5 @@
 import './App.css'
-import { lazy, Suspense, useState } from 'react'
+import { lazy, Suspense, useEffect, useState } from 'react'
 import HomeProbability from './best/HomeProbability'
 import { Dungeon } from './best/Dungeon'
 
@@ -16,8 +16,23 @@ const showProbability = previewVersion === 'probability'
 const showCombo = previewVersion === 'combo'
 const showNotebook = previewVersion === 'notebook'
 
+// Every link except in-page anchors (the side table of contents) opens in a new tab.
+const openLinksInNewTab = (event) => {
+  const anchor = event.target.closest && event.target.closest('a[href]')
+  if (!anchor) return
+  const href = anchor.getAttribute('href')
+  if (!href || href.startsWith('#')) return
+  anchor.target = '_blank'
+  anchor.rel = 'noopener noreferrer'
+}
+
 function App() {
   const [isDungeon, setIsDungeon] = useState(false)
+
+  useEffect(() => {
+    document.addEventListener('click', openLinksInNewTab, true)
+    return () => document.removeEventListener('click', openLinksInNewTab, true)
+  }, [])
 
   const toggleDungeon = () => {
     setIsDungeon(!isDungeon)
